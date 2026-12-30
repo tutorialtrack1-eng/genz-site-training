@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlitzBook</title>
+<script>
+  /* A company's own address, <name>.blitzbook.co.in (webportal/tools/subsite.js publishes this page there).
+     GitHub Pages answers one name a repository, so the name has a small repository of its own holding this page
+     only. It fetches the portal's page from blitzbook.co.in as it is today and writes it here with the addresses of
+     its scripts, style sheet and icons pointing there: the portal then runs under this name, always the current
+     one, and reads the company from the address (js/app.js, Brand). Nothing here changes when the portal does. */
+  (function () {
+    var SITE = 'https://blitzbook.co.in/';
+    fetch(SITE + 'index.html', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (html) {
+      html = html.replace(/\b(src|href)="(?!https?:|data:|mailto:|tel:|#|\/\/)\/?([^"]+)"/g, function (m, attr, path) { return attr + '="' + SITE + path + '"'; });
+      document.open(); document.write(html); document.close();
+    }).catch(function () {
+      document.body.innerHTML = '<div style="font-family:system-ui,sans-serif;max-width:420px;margin:18vh auto;padding:24px;text-align:center"><h1 style="font-size:21px">BlitzBook cannot be reached</h1><p style="color:#55606d">Check the internet connection and try again.</p><p><a href="' + SITE + '">Open blitzbook.co.in</a></p></div>';
+    });
+  })();
+</script>
+</head>
+<body></body>
+</html>
